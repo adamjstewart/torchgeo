@@ -3,6 +3,7 @@
 
 """Tasks for temporal classification."""
 
+from collections.abc import Sequence
 from typing import Any, Literal
 
 from torch import Tensor, nn
@@ -27,7 +28,10 @@ class TemporalClassification(ClassificationMixin, BaseTask):
         num_classes: int | None = None,
         num_labels: int | None = None,
         labels: list[str] | None = None,
+        pos_weight: Tensor | None = None,
         loss: Literal['ce', 'bce', 'jaccard', 'focal', 'dice'] = 'ce',
+        class_weights: Tensor | Sequence[float] | None = None,
+        ignore_index: int | None = None,
         lr: float = 1e-3,
         patience: int = 10,
         **kwargs: Any,
@@ -42,7 +46,12 @@ class TemporalClassification(ClassificationMixin, BaseTask):
             num_classes: Number of prediction classes (only for ``task='multiclass'``).
             num_labels: Number of prediction labels (only for ``task='multilabel'``).
             labels: List of class names.
-            loss: Loss function.
+            pos_weight: A weight of positive examples and used with 'bce' loss.
+            loss: One of 'ce', 'bce', 'jaccard', 'focal', or 'dice'.
+            class_weights: Optional rescaling weight given to each
+                class and used with 'ce' loss.
+            ignore_index: Optional integer class index to ignore in the loss and
+                metrics.
             lr: Learning rate for optimizer.
             patience: Patience for learning rate scheduler.
             **kwargs: Additional keyword arguments passed to the model constructor.
