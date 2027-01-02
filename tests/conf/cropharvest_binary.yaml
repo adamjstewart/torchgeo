@@ -1,7 +1,7 @@
 model:
   class_path: TemporalClassification
   init_args:
-    in_channels: 12
+    in_channels: 18
     task: 'binary'
     loss: 'bce'
   dict_kwargs:

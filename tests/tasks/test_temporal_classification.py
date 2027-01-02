@@ -44,7 +44,7 @@ class TestTemporalClassification:
     @pytest.mark.parametrize('task', ['binary', 'multiclass'])
     def test_predict(self, task: Literal['binary', 'multiclass']) -> None:
         root = os.path.join('tests', 'data', 'cropharvest')
-        model = TemporalClassification(in_channels=12, task=task, num_classes=5)
+        model = TemporalClassification(in_channels=18, task=task, num_classes=5)
         datamodule = CropHarvestDataModule(root=root, task=task)
         datamodule.predict_dataset = CropHarvest(root)
         trainer = Trainer(accelerator='cpu')
