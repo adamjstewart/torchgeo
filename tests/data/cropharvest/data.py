@@ -48,7 +48,7 @@ def create_geojson() -> dict[object, object]:
                 'type': 'Feature',
                 'properties': {
                     'dataset': 'TestDataset1',
-                    'index': 0,
+                    'index': 1,
                     'is_crop': 1,
                     'label': 'alfalfa',
                 },
@@ -63,7 +63,7 @@ def create_geojson() -> dict[object, object]:
                 'type': 'Feature',
                 'properties': {
                     'dataset': 'TestDataset1',
-                    'index': 1,
+                    'index': 2,
                     'is_crop': 1,
                     'label': None,
                 },
@@ -78,7 +78,7 @@ def create_geojson() -> dict[object, object]:
                 'type': 'Feature',
                 'properties': {
                     'dataset': 'TestDataset2',
-                    'index': 2,
+                    'index': 0,
                     'is_crop': 1,
                     'label': 'maize',
                 },
