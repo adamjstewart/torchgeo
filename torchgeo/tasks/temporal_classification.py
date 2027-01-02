@@ -83,7 +83,10 @@ class TemporalClassification(ClassificationMixin, BaseTask):
         y = batch['label']
         batch_size = x.shape[0]
 
-        y_hat = self.model(x)
+        y_hat = self(x).squeeze(1)
+
+        if self.hparams['loss'] == 'bce':
+            y = y.float()
 
         loss = self.criterion(y_hat, y)
         self.log(f'{stage}_loss', loss, batch_size=batch_size)
