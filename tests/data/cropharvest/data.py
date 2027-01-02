@@ -20,6 +20,7 @@ PATHS = [
     os.path.join('cropharvest', 'features', 'arrays', '2_TestDataset1.h5'),
     os.path.join('cropharvest', 'features', 'arrays', '0_TestDataset2.h5'),
     os.path.join('cropharvest', 'features', 'arrays', '1_TestDataset2.h5'),
+    os.path.join('cropharvest', 'features', 'arrays', '2_TestDataset2.h5'),
 ]
 
 
@@ -93,6 +94,21 @@ def create_geojson() -> dict[object, object]:
                 'properties': {
                     'dataset': 'TestDataset2',
                     'index': 1,
+                    'is_crop': 0,
+                    'label': None,
+                },
+                'geometry': {
+                    'type': 'Polygon',
+                    'coordinates': [
+                        [[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]
+                    ],
+                },
+            },
+            {
+                'type': 'Feature',
+                'properties': {
+                    'dataset': 'TestDataset2',
+                    'index': 2,
                     'is_crop': 0,
                     'label': None,
                 },

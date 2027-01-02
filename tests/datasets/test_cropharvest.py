@@ -50,7 +50,7 @@ class TestCropHarvest:
         assert y['label'] == 1
 
     def test_len(self, dataset: CropHarvest) -> None:
-        assert len(dataset) == 5
+        assert len(dataset) == 6
 
     def test_already_downloaded(self, dataset: CropHarvest, tmp_path: Path) -> None:
         CropHarvest(root=tmp_path, download=False)
