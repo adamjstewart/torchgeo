@@ -6,7 +6,7 @@ model:
     num_classes: 5
     loss: 'ce'
   dict_kwargs:
-    len_max_seq: 3
+    len_max_seq: 12
 data:
   class_path: CropHarvestDataModule
   init_args:
