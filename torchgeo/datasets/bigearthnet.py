@@ -529,7 +529,7 @@ class BigEarthNet(NonGeoDataset):
         """
         labels = []
         for i, mask in enumerate(label_mask):
-            if mask:
+            if bool(mask):
                 labels.append(self.class_sets[self.num_classes][i])
         return labels
 

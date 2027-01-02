@@ -444,7 +444,7 @@ class DLRSDMultilabel(DLRSDBase):
         Returns:
             a list of class names corresponding to the input mask
         """
-        return [self.classes[i] for i, v in enumerate(label_mask) if v]
+        return [self.classes[i] for i, v in enumerate(label_mask) if bool(v)]
 
     def plot(
         self,
