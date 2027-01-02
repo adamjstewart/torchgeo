@@ -45,7 +45,7 @@ class TestTemporalClassification:
     def test_predict(self, task: Literal['binary', 'multiclass']) -> None:
         root = os.path.join('tests', 'data', 'cropharvest')
         model = TemporalClassification(
-            in_channels=18, task=task, num_classes=5, len_max_seq=12
+            in_channels=18, task=task, num_classes=6, len_max_seq=12
         )
         datamodule = CropHarvestDataModule(root=root, task=task)
         datamodule.predict_dataset = CropHarvest(root)

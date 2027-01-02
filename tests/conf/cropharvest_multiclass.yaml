@@ -3,7 +3,7 @@ model:
   init_args:
     in_channels: 18
     task: 'multiclass'
-    num_classes: 5
+    num_classes: 6
     loss: 'ce'
   dict_kwargs:
     len_max_seq: 12
