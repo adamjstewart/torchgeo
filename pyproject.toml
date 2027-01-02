@@ -96,7 +96,9 @@ dependencies = [
     # geopandas 1+ required to use pyogrio backend instead of Fiona (unmaintained)
     "geopandas>=1",
     # jsonargparse 4.39+ required to match lightning's own jsonargparse dependency
-    "jsonargparse[jsonnet,signatures]>=4.39",
+    # jsonargparse 5+ not yet supported by Lightning
+    # https://github.com/Lightning-AI/pytorch-lightning/pull/22014
+    "jsonargparse[jsonnet,signatures]>=4.39,<5",
     # kornia 0.8.2+ required for fix to VideoSequential
     # https://github.com/kornia/kornia/pull/3330
     "kornia>=0.8.2",
